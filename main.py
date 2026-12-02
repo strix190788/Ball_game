@@ -1,3 +1,4 @@
+from time import sleep
 import tkinter as tk
 root = tk.Tk()
 root.geometry('500x500')
@@ -13,8 +14,12 @@ class Ball:
         self.id = canvas.create_oval(10, 10, 25, 25, fill=color)
         self.canvas.move(self.id, 245, 100)
     def draw(self):
-        pass
+        self.canvas.move(self.id, 0, 1)
     
 first = Ball(canvas, 'green')
 
-root.update()
+while 1:
+    first.draw()
+    root.update_idletasks()
+    root.update()
+    sleep(0.01)
