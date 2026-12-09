@@ -8,13 +8,16 @@ root.title("Ball game")
 canvas = tk.Canvas(root, width=500, height=500)                   #, bd=0, highlightthickness=0)
 canvas.pack()
 
-
 from ball import Ball
 ball = Ball(canvas, 'green')
 root.update()
 
+from paddle import Paddle
+paddle = Paddle(canvas, 'blue')
+
 while 1:
     ball.draw()
+    paddle.draw()
     root.update_idletasks()
     root.update()
     sleep(0.01)

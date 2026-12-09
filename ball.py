@@ -19,4 +19,3 @@ class Ball:
             self.dx = -self.dx
         if coords[2] >= self.canvas_width:
             self.dx = -self.dx
-
