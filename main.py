@@ -10,10 +10,11 @@ canvas.pack()
 
 from ball import Ball
 ball = Ball(canvas, 'green')
-root.update()
 
 from paddle import Paddle
 paddle = Paddle(canvas, 'blue')
+
+root.update()
 
 while 1:
     ball.draw()
