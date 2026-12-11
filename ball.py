@@ -9,6 +9,7 @@ class Ball:
         self.dy = 1
         self.canvas_height = 500
         self.canvas_width = 500
+        self.hit_bottom = False
         
     def hit_paddle(self, pos):
         paddle_pos = self.canvas.coords(self.paddle.id)
@@ -25,7 +26,8 @@ class Ball:
         if coords[1] <= 0:
             self.dy = 1
         if coords[3] >= self.canvas_height:
-            self.dy = -1
+            self.hit_bottom = True
+            print(self.hit_bottom)
         if coords[0] <= 0:
             self.dx = -self.dx
         if coords[2] >= self.canvas_width:

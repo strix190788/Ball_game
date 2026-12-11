@@ -17,8 +17,9 @@ ball = Ball(canvas, 'green', paddle)
 root.update()
 
 while 1:
-    ball.draw()
-    paddle.draw()
+    if not ball.hit_bottom:
+        ball.draw()
+        paddle.draw()
     root.update_idletasks()
     root.update()
     sleep(0.01)
